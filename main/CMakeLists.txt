@@ -1,0 +1,28 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "wifi_manager.c"
+        "dali.c"
+        "commissioning.c"
+        "storage.c"
+        "proto.c"
+        "app_link.c"
+        "link_cdc.c"
+        "link_tcp.c"
+        "ota.c"
+        "http_ota.c"
+    INCLUDE_DIRS "."
+    REQUIRES
+        nvs_flash
+        esp_wifi
+        esp_netif
+        esp_event
+        esp_hw_support
+        driver
+        esp_timer
+        esp_system
+        app_update
+        lwip
+        esp_tinyusb
+        esp_http_server
+)

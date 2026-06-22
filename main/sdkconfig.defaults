@@ -1,0 +1,31 @@
+# ── WiFi ──────────────────────────────────────────────────────────────────────
+CONFIG_ESP_WIFI_SOFTAP_SUPPORT=y
+CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=4
+CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=8
+
+# ── Partition table (doppia app per OTA) ──────────────────────────────────────
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# ── Flash ─────────────────────────────────────────────────────────────────────
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# ── Console/log su UART0 (→ ponte CH343/CH340). La USB nativa (GPIO19/20) resta
+#    libera per TinyUSB CDC, che enumera come 'DaliMaster Gateway'. NB: su ESP32-S3
+#    USB-Serial-JTAG e USB-OTG condividono il PHY, quindi NON usare il JTAG console.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+
+# ── TinyUSB: solo CDC (HID rimosso) ───────────────────────────────────────────
+CONFIG_TINYUSB_CDC_ENABLED=y
+CONFIG_TINYUSB_CDC_COUNT=1
+
+# ── LWIP ──────────────────────────────────────────────────────────────────────
+CONFIG_LWIP_MAX_SOCKETS=16
+
+# ── Task / FreeRTOS ───────────────────────────────────────────────────────────
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_FREERTOS_HZ=1000
+
+# ── NVS / Log ─────────────────────────────────────────────────────────────────
+CONFIG_NVS_ASSERT_ERROR_CHECK=n
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y

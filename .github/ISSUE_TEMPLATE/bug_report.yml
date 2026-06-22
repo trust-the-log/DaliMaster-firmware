@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a problem with the firmware
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Description
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: board
+    attributes:
+      label: Board
+      placeholder: e.g. Waveshare ESP32-S3-Pico + Pico-DALI2
+    validations:
+      required: true
+  - type: input
+    id: idf
+    attributes:
+      label: ESP-IDF / PlatformIO version
+      placeholder: e.g. espressif32 @ 6.x, ESP-IDF 5.2
+  - type: textarea
+    id: logs
+    attributes:
+      label: Serial logs
+      description: Paste relevant UART0 logs (115200 baud).
+      render: shell
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
